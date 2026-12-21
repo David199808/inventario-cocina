@@ -55,4 +55,33 @@ public class IngredienteTest {
         .hasMessageContaining("La cantidad debe ser mayor a 0");
   }
 
+  private Ingrediente carneCon(String cantidad, String minimo) {
+    return new Ingrediente(1L, "Carne", Unidad.KILO,
+        new BigDecimal(cantidad), new BigDecimal(minimo), Categoria.COMIDA);
+  }
+
+  @Test
+  void noNecesitaComprarSiHayDeSobra() {
+    assertThat(carneCon("12", "5").necesitaComprar()).isFalse();
+  }
+
+  @Test
+  void noNecesitaComprarJustoEncimaDelMinimo() {
+    assertThat(carneCon("5.1", "5").necesitaComprar()).isFalse();
+  }
+
+  @Test
+  void necesitaComprarAlLlegarAlMinimo() {
+    assertThat(carneCon("5", "5").necesitaComprar()).isTrue();
+  }
+
+  @Test
+  void necesitaComprarPorDebajoDelMinimo() {
+    assertThat(carneCon("2", "5").necesitaComprar()).isTrue();
+  }
+
+  @Test
+  void conMinimoCeroAvisaCuandoSeAcaba() {
+    assertThat(carneCon("0", "0").necesitaComprar()).isTrue();
+  }
 }
