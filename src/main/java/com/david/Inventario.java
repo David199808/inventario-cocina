@@ -24,20 +24,19 @@ public class Inventario {
   }
 
   public void registrarEntrada(Long id, BigDecimal entrada) {
-    Ingrediente ingrediente = repositorio.buscar(id)
-        .orElseThrow(() -> new IllegalArgumentException("No existe el ingrediente con id " + id));
-
-    ingrediente.registrarEntrada(entrada);
+    buscaIngrediente(id).registrarEntrada(entrada);
   }
 
   public void registrarSalida(Long id, BigDecimal salida) {
-    Ingrediente ingrediente = repositorio.buscar(id)
-        .orElseThrow(() -> new IllegalArgumentException("No existe el ingrediente con id " + id));
-
-    ingrediente.registrarSalida(salida);
+    buscaIngrediente(id).registrarSalida(salida);
   }
 
   public List<Ingrediente> ingredientesPorComprar() {
     return listar().stream().filter(Ingrediente::necesitaComprar).toList();
+  }
+
+  private Ingrediente buscaIngrediente(Long id) {
+    return repositorio.buscar(id)
+        .orElseThrow(() -> new IllegalArgumentException("No existe el ingrediente con id " + id));
   }
 }
